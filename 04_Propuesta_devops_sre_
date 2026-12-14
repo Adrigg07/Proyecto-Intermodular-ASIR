@@ -4,7 +4,7 @@
 
 ---
 
-## 📋 Checklist de objetivos
+##  Checklist de objetivos
 
 - [ ] Desarrollo de Playbooks de Ansible para aprovisionar las máquinas de forma automatizada.
 - [ ] Despliegue de la pila de monitorización (Prometheus + Node Exporter + Grafana).
@@ -14,7 +14,7 @@
 
 ---
 
-## 💡 Ideas de solución (borrador inicial)
+##  Ideas de solución (borrador inicial)
 
 ### 1. Playbooks de Ansible para aprovisionamiento
 * **Inventario segmentado:** Agrupar los hosts por función o rol (aplicación/web, bases de datos, infraestructura interna y monitorización).
