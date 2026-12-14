@@ -98,3 +98,11 @@ A partir del modelo anterior, las tablas quedan definidas con sus claves primari
 * INVENTARIO_MATERIAL (id_material [PK], nombre_item, categoria, stock_total, estado_general)
 * EVENTO_LOGISTICA (id_asignacion [PK], id_evento [FK -> EVENTOS.id_evento], id_material [FK -> INVENTARIO_MATERIAL.id_material], cantidad_asignada, estado_entrega)
 * PRESUPUESTOS_FACTURAS (id_factura [PK], id_evento [FK -> EVENTOS.id_evento, unico], numero_factura [unico], importe_base, iva_porcentaje, importe_total, estado_pago, fecha_emision)
+
+## 3. Eleccion del SGBD y encaje en la red
+
+Para este proyecto vamos a usar MariaDB (o PostgreSQL) sobre un servidor Linux dentro de la VLAN 40 (192.168.40.0/24).
+
+- Motivo de la eleccion: es software libre, no tiene coste de licencias, soporta claves foraneas y transacciones para mantener la integridad de los datos y nos permite configurar replica en fases mas avanzadas.
+- Red y acceso: la base de datos queda en la VLAN 40 de servidores. Solo tendran acceso los servicios internos que lo necesiten y la red de administracion, sin permitir conexiones directas desde la red de invitados.
+- Etapas del trabajo: primero cerramos este diseno de datos; despues instalaremos el gestor en la VLAN 40, crearemos las tablas, aplicaremos medidas de seguridad (SSH, UFW, Fail2ban) y prepararemos la replica y el control de accesos centralizado.
