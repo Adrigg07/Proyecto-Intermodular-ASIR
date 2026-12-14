@@ -106,3 +106,11 @@ Para este proyecto vamos a usar MariaDB (o PostgreSQL) sobre un servidor Linux d
 - Motivo de la eleccion: es software libre, no tiene coste de licencias, soporta claves foraneas y transacciones para mantener la integridad de los datos y nos permite configurar replica en fases mas avanzadas.
 - Red y acceso: la base de datos queda en la VLAN 40 de servidores. Solo tendran acceso los servicios internos que lo necesiten y la red de administracion, sin permitir conexiones directas desde la red de invitados.
 - Etapas del trabajo: primero cerramos este diseno de datos; despues instalaremos el gestor en la VLAN 40, crearemos las tablas, aplicaremos medidas de seguridad (SSH, UFW, Fail2ban) y prepararemos la replica y el control de accesos centralizado.
+
+## 4. Gestion de cambios en la base de datos
+
+Para que todo el grupo trabaje sobre la misma estructura sin pisarse cambios, vamos a seguir estas pautas:
+
+- Todos los scripts SQL se guardaran en una carpeta `/database` dentro del repositorio de GitHub.
+- Los archivos iran numerados por orden de ejecucion (por ejemplo, `001_esquema_inicial.sql`, `002_datos_prueba.sql`, `003_cambios.sql`) para llevar un historial claro de cada modificacion.
+- Antes de aplicar cualquier cambio en el servidor de la VLAN 40, cada miembro probara el script en su entorno local para comprobar que no da errores.
