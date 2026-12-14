@@ -5,3 +5,4 @@ nav:
   - Introducción: 01_introduccion.md
   - Redes y Conectividad: 02_Configuracion_y_Diagrama_Red_ASIR.md
   - Base de Datos: 03_Modelo_Datos_y_Base_de_Datos.md
+  - Automatizacion: 04_Propuesta_devops_sre_.md
