@@ -170,4 +170,3 @@ Para que todo el grupo trabaje sobre la misma estructura sin pisarse cambios, se
 - Todos los scripts SQL se guardarán en una carpeta `/database` dentro del repositorio de GitHub.
 - Los archivos irán numerados por orden de ejecución (por ejemplo, `001_esquema_inicial.sql`, `002_datos_prueba.sql`, `003_cambios.sql`) para llevar un historial claro de cada modificación.
 - Antes de aplicar cualquier cambio en el servidor de la VLAN 40, cada miembro probará el script en su entorno local para comprobar que no da errores.
-- 
