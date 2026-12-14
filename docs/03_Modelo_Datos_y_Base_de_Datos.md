@@ -85,3 +85,16 @@ El modelo cubre la gestion de clientes, eventos (bodas, cumpleanos, conciertos y
 * EVENTOS (1:N) EVENTO_CATERING (N:1) MENUS_CATERING: un evento puede incluir varios menus y un menu puede pedirse en distintos eventos.
 * EVENTOS (1:N) EVENTO_LOGISTICA (N:1) INVENTARIO_MATERIAL: un evento asigna varios materiales y un material se usa en distintos eventos.
 * EVENTOS (1:1) PRESUPUESTOS_FACTURAS: cada evento tiene asociado su presupuesto y factura.
+
+## 2. Modelo Relacional (3FN)
+
+A partir del modelo anterior, las tablas quedan definidas con sus claves primarias (PK), claves foraneas (FK) y campos unicos para evitar duplicidades:
+
+* USUARIOS_SISTEMA (id_usuario [PK], nombre, email [unico], password_hash, rol, activo, fecha_creacion)
+* CLIENTES (id_cliente [PK], nombre_razon_social, nif_cif [unico], telefono, email, direccion_fiscal, fecha_registro)
+* EVENTOS (id_evento [PK], id_cliente [FK -> CLIENTES.id_cliente], id_coordinador [FK -> USUARIOS_SISTEMA.id_usuario], nombre_evento, tipo_evento, fecha_inicio, fecha_fin, ubicacion, aforo_estimado, requiere_red_invitados, estado, notas_operativas)
+* MENUS_CATERING (id_menu [PK], nombre_menu, descripcion, tipo_dieta, precio_por_persona)
+* EVENTO_CATERING (id_detalle_catering [PK], id_evento [FK -> EVENTOS.id_evento], id_menu [FK -> MENUS_CATERING.id_menu], cantidad_comensales, observaciones_alergenos)
+* INVENTARIO_MATERIAL (id_material [PK], nombre_item, categoria, stock_total, estado_general)
+* EVENTO_LOGISTICA (id_asignacion [PK], id_evento [FK -> EVENTOS.id_evento], id_material [FK -> INVENTARIO_MATERIAL.id_material], cantidad_asignada, estado_entrega)
+* PRESUPUESTOS_FACTURAS (id_factura [PK], id_evento [FK -> EVENTOS.id_evento, unico], numero_factura [unico], importe_base, iva_porcentaje, importe_total, estado_pago, fecha_emision)
